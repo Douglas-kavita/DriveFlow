@@ -7,7 +7,7 @@ const __filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(__filename)
 
 const makePublicPreviewOrigin = (() => {
-  const publicURL = process.env.FIGMA_PUBLIC_URL
+  const publicURL = process.env.NEXT_PUBLIC_SITE_URL
   if (!publicURL) return undefined
 
   try {
@@ -33,8 +33,9 @@ const nextConfig: NextConfig = {
   },
   output: 'standalone',
   images: {
-    loader: 'custom',
-    loaderFile: './figma-image-loader.ts',
+    // Use Next.js without the Figma Make image proxy.
+    // Images are served directly from their configured source URLs.
+    unoptimized: true,
   },
   // Don't block publishing or preview deploys on errors if the emitted JS is valid
   typescript: {
@@ -60,7 +61,7 @@ const nextConfig: NextConfig = {
     },
   },
   env: {
-    NEXT_PUBLIC_SITE_URL: process.env.FIGMA_PUBLIC_URL || 'http://localhost:3000',
+    NEXT_PUBLIC_SITE_URL: process.env.NEXT_PUBLIC_SITE_URL || (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : 'http://localhost:3000'),
     // NOTE: Do not add FIGMA_OAUTH_CLIENT_SECRET, FIGMA_CONTENT_API_ACCESS_KEY,
     // or any other credential here. Values placed in `env` are inlined into
     // the JavaScript bundle by Next.js at build time and become readable by
@@ -70,9 +71,6 @@ const nextConfig: NextConfig = {
     // public, non-secret values that explicitly need to be available in
     // browser code should be added - and those should use the `NEXT_PUBLIC_*`
     // naming convention.
-    FIGMA_CONTENT_API_CONTENT_SYSTEM_ID: process.env.FIGMA_CONTENT_API_CONTENT_SYSTEM_ID,
-    FIGMA_CONTENT_API_URL: process.env.FIGMA_CONTENT_API_URL,
-    FIGMA_OAUTH_CLIENT_ID: process.env.FIGMA_OAUTH_CLIENT_ID,
   },
 }
 
