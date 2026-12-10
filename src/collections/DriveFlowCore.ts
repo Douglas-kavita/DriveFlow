@@ -86,12 +86,14 @@ export const Users: CollectionConfig = {
       saveToJWT: true,
       access: {
         create: ({ req, data }) => isManagement(appUser(req.user)) || data?.role === 'student',
+        update: ({ req }) => isManagement(appUser(req.user)),
       },
       options: ['management', 'receptionist', 'instructor', 'teacher', 'student'],
     },
     {
       name: 'school',
       type: 'relationship',
+      access: { update: ({ req }) => isManagement(appUser(req.user)) },
       relationTo: 'schools',
       required: true,
       index: true,
@@ -100,6 +102,7 @@ export const Users: CollectionConfig = {
     {
       name: 'branch',
       type: 'relationship',
+      access: { update: ({ req }) => isManagement(appUser(req.user)) },
       relationTo: 'branches',
       required: true,
       index: true,
@@ -109,6 +112,7 @@ export const Users: CollectionConfig = {
     {
       name: 'status',
       type: 'select',
+      access: { update: ({ req }) => isManagement(appUser(req.user)) },
       required: true,
       defaultValue: 'active',
       saveToJWT: true,
@@ -144,7 +148,7 @@ export const StudentProfiles: CollectionConfig = {
     create: ({ req }) => Boolean(req.user?.collection === 'users' && req.user.role !== 'student'),
     delete: managementOnly,
     read: studentProfileAccess,
-    update: studentProfileAccess,
+    update: (args) => appUser(args.req.user)?.role !== 'student' && studentProfileAccess(args),
   },
   fields: [
     {

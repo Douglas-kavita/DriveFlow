@@ -99,6 +99,9 @@ export const Documents: CollectionConfig = {
       type: 'select',
       required: true,
       defaultValue: 'pending',
+      access: {
+        create: ({ req }) => ['management', 'receptionist'].includes(appUser(req.user)?.role ?? ''),
+      },
       options: ['pending', 'approved', 'rejected', 'expired'],
     },
     { name: 'reviewedBy', type: 'relationship', relationTo: 'users' },
@@ -151,10 +154,10 @@ export const Bookings: CollectionConfig = {
     defaultColumns: ['student', 'lessonType', 'startsAt', 'status', 'allocationStatus'],
   },
   access: {
-    create: branchScoped,
+    create: ({ req }) => isStaff(appUser(req.user)),
     delete: managementOnly,
     read: branchScoped,
-    update: branchScoped,
+    update: (args) => isStaff(appUser(args.req.user)) && branchScoped(args),
   },
   hooks: {
     beforeValidate: [
@@ -286,7 +289,7 @@ export const Expenses: CollectionConfig = {
     defaultColumns: ['description', 'category', 'amount', 'expenseDate'],
   },
   access: {
-    create: branchScoped,
+    create: ({ req }) => isStaff(appUser(req.user)),
     delete: managementOnly,
     read: branchScoped,
     update: managementOnly,

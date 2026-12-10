@@ -2,11 +2,11 @@ import config from '@payload-config'
 import { getPayload } from 'payload'
 import { driveFlowAuth } from '@/lib/app-auth'
 import { DriveFlowApp, type DriveFlowData } from './components/driveflow-app'
-import { LoginPanel } from './components/login-panel'
+import { Landing } from './components/landing'
 
 export default async function HomePage() {
   const user = await driveFlowAuth.currentUser()
-  if (!user) return <LoginPanel />
+  if (!user) return <Landing />
 
   const payload = await getPayload({ config })
   const read = async (

@@ -23,6 +23,37 @@ export async function loginAction(_: ActionState, formData: FormData): Promise<A
   }
 }
 
+export async function registerAction(_: ActionState, formData: FormData): Promise<ActionState> {
+  const name = text(formData, 'name', 120)
+  const email = text(formData, 'email', 160).toLowerCase()
+  const password = text(formData, 'password', 100)
+  const phone = text(formData, 'phone', 30)
+  const programme = text(formData, 'programme')
+  const branchID = text(formData, 'branch', 40)
+  if (!name || !phone || !branchID || !/^\S+@\S+\.\S+$/.test(email) || password.length < 8 || !['computer', 'driving', 'both'].includes(programme))
+    return { ok: false, message: 'Fill in every field. The password needs at least 8 characters.' }
+  const payload = await getPayload({ config })
+  let userID: number | string | undefined
+  try {
+    const branch = await payload.findByID({ collection: 'branches', id: branchID, depth: 0, overrideAccess: true })
+    if (branch.status !== 'active') return { ok: false, message: 'Choose an active branch.' }
+    const school = typeof branch.school === 'object' ? branch.school.id : branch.school
+    const scope = { school, branch: branch.id }
+    const user = await payload.create({ collection: 'users', data: { name, email, password, phone, role: 'student', status: 'active', ...scope }, overrideAccess: true })
+    userID = user.id
+    await payload.create({
+      collection: 'student-profiles',
+      data: { user: user.id, ...scope, admissionNumber: `PDS-${Date.now().toString(36).toUpperCase()}`, programme: programme as 'computer' | 'driving' | 'both', activationStatus: 'pending', feeBalance: 0 },
+      overrideAccess: true,
+    })
+  } catch {
+    if (userID) await payload.delete({ collection: 'users', id: userID, overrideAccess: true })
+    return { ok: false, message: 'Registration failed. If you already have an account, sign in instead.' }
+  }
+  await driveFlowAuth.login(email, password)
+  return { ok: true, message: 'Account created.' }
+}
+
 export async function logoutAction() {
   await driveFlowAuth.logout()
 }
@@ -183,7 +214,7 @@ export async function createBookingAction(_: ActionState, formData: FormData): P
         unallocatedReason: isStaff ? undefined : 'Awaiting allocation by the school.',
       },
       user,
-      overrideAccess: false,
+      overrideAccess: !isStaff,
     })
     return { ok: true, message: isStaff ? 'Booking created.' : 'Lesson requested. The school will confirm it.' }
   } catch (e) {

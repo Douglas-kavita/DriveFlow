@@ -485,7 +485,7 @@ export function DriveFlowApp({ data }: { data: DriveFlowData }) {
         <header className="sticky top-0 z-20 flex h-20 items-center justify-between border-b border-slate-200 bg-white/90 px-4 backdrop-blur sm:px-6 lg:px-8">
           <div>
             <p className="text-xs font-semibold uppercase tracking-[.16em] text-blue-600">
-              Nairobi Central
+              Patterns Driving School
             </p>
             <h1 className="mt-1 text-xl font-semibold tracking-tight text-[#10243A]">
               {allNav.find(([id]) => id === section)?.[1]}
@@ -538,9 +538,9 @@ export function DriveFlowApp({ data }: { data: DriveFlowData }) {
             <div className="space-y-6">
               <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
                 <div>
-                  <p className="text-sm font-medium text-blue-600">Saturday, 31 October</p>
+                  <p className="text-sm font-medium text-blue-600">{new Date().toLocaleDateString('en-KE', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'Africa/Nairobi' })}</p>
                   <h2 className="mt-1 text-3xl font-semibold tracking-tight text-[#10243A]">
-                    Good afternoon, {data.user.name.split(' ')[0]}
+                    Welcome, {data.user.name.split(' ')[0]}
                   </h2>
                   <p className="mt-2 text-slate-500">
                     {role === 'student'

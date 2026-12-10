@@ -36,6 +36,7 @@ const STAGES: [string, 'theory' | 'vehicle-controls' | 'road-skills' | 'manoeuvr
 ]
 
 export async function GET() {
+  if (process.env.ALLOW_SEED !== 'true') return new NextResponse('Not found', { status: 404 })
   const payload = await getPayload({ config })
   const existing = await payload.count({ collection: 'schools', overrideAccess: true })
   if (existing.totalDocs > 0) {
