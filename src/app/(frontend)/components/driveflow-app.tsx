@@ -184,7 +184,7 @@ function Badge({ value }: { value: string }) {
             normalized.includes('practice') ||
             normalized.includes('unallocated')
           ? 'bg-amber-50 text-amber-700 ring-amber-600/15'
-          : 'bg-blue-50 text-blue-700 ring-blue-600/15'
+          : 'bg-violet-50 text-violet-700 ring-violet-600/15'
   return (
     <span
       className={`inline-flex rounded-full px-2.5 py-1 text-xs font-semibold capitalize ring-1 ring-inset ${tone}`}
@@ -206,7 +206,7 @@ function Metric({
   tone?: 'blue' | 'green' | 'amber' | 'red'
 }) {
   const bars = {
-    blue: 'bg-blue-600',
+    blue: 'bg-violet-600',
     green: 'bg-green-600',
     amber: 'bg-amber-600',
     red: 'bg-red-600',
@@ -215,7 +215,7 @@ function Metric({
     <div className="relative overflow-hidden rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
       <span className={`absolute inset-y-5 left-0 w-1 rounded-r-full ${bars[tone]}`} />
       <p className="text-sm font-medium text-slate-500">{label}</p>
-      <p className="mt-2 text-3xl font-semibold tracking-tight text-[#10243A]">{value}</p>
+      <p className="mt-2 text-3xl font-semibold tracking-tight text-[#1D1440]">{value}</p>
       <p className="mt-2 text-xs font-medium text-slate-400">{note}</p>
     </div>
   )
@@ -243,10 +243,10 @@ function AssessmentForm({ data }: { data: DriveFlowData }) {
   }, [router, state.ok])
   const students = data.users.filter((user) => user.role === 'student')
   return (
-    <form action={action} className="rounded-2xl border border-blue-100 bg-blue-50/60 p-5">
+    <form action={action} className="rounded-2xl border border-violet-100 bg-violet-50/60 p-5">
       <div className="flex items-start justify-between gap-4">
         <div>
-          <p className="font-semibold text-[#10243A]">Record a live assessment</p>
+          <p className="font-semibold text-[#1D1440]">Record a live assessment</p>
           <p className="mt-1 text-sm text-slate-500">
             Saved with your authenticated identity and shown on the passport immediately.
           </p>
@@ -307,7 +307,7 @@ function AssessmentForm({ data }: { data: DriveFlowData }) {
           <span />
         )}
         <button
-          className="rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white disabled:opacity-50"
+          className="rounded-xl bg-violet-600 px-4 py-2.5 text-sm font-semibold text-white disabled:opacity-50"
           disabled={pending}
           type="submit"
         >
@@ -344,7 +344,7 @@ function BookingDecision({ booking }: { booking: Booking }) {
         placeholder="Required decision reason"
       />
       <button
-        className="rounded-lg bg-[#10243A] px-4 text-sm font-semibold text-white disabled:opacity-50"
+        className="rounded-lg bg-[#1D1440] px-4 text-sm font-semibold text-white disabled:opacity-50"
         disabled={pending}
         type="submit"
       >
@@ -442,10 +442,10 @@ export function DriveFlowApp({ data }: { data: DriveFlowData }) {
   }
 
   return (
-    <div className="min-h-screen bg-[#F1F5F9] text-slate-800">
-      <aside className="fixed inset-y-0 left-0 z-30 hidden w-64 flex-col bg-[#10243A] text-white lg:flex">
+    <div className="min-h-screen bg-[#F4F2FD] text-slate-800">
+      <aside className="fixed inset-y-0 left-0 z-30 hidden w-64 flex-col bg-[#1D1440] text-white lg:flex">
         <div className="flex h-20 items-center gap-3 border-b border-white/10 px-6">
-          <span className="grid size-10 place-items-center rounded-xl bg-blue-600 font-bold">
+          <span className="grid size-10 place-items-center rounded-xl bg-violet-600 font-bold">
             DF
           </span>
           <div>
@@ -456,7 +456,7 @@ export function DriveFlowApp({ data }: { data: DriveFlowData }) {
         <nav className="flex-1 space-y-1 p-4">
           {nav.map(([id, label, icon]) => (
             <button
-              className={`flex w-full items-center gap-3 rounded-xl px-3 py-3 text-left text-sm font-medium transition ${section === id ? 'bg-blue-600 text-white shadow-lg shadow-blue-950/25' : 'text-slate-300 hover:bg-white/8 hover:text-white'}`}
+              className={`flex w-full items-center gap-3 rounded-xl px-3 py-3 text-left text-sm font-medium transition ${section === id ? 'bg-violet-600 text-white shadow-lg shadow-violet-950/25' : 'text-slate-300 hover:bg-white/8 hover:text-white'}`}
               key={id}
               onClick={() => setSection(id)}
               type="button"
@@ -469,7 +469,7 @@ export function DriveFlowApp({ data }: { data: DriveFlowData }) {
         <div className="m-4 rounded-2xl border border-white/10 bg-white/5 p-4">
           <p className="text-xs uppercase tracking-wider text-slate-400">Signed in as</p>
           <p className="mt-2 font-semibold">{data.user.name}</p>
-          <p className="text-sm capitalize text-blue-300">{role}</p>
+          <p className="text-sm capitalize text-violet-300">{role}</p>
           <form action={logoutAction}>
             <button
               className="mt-4 text-sm font-semibold text-slate-300 hover:text-white"
@@ -484,10 +484,10 @@ export function DriveFlowApp({ data }: { data: DriveFlowData }) {
       <div className="lg:pl-64">
         <header className="sticky top-0 z-20 flex h-20 items-center justify-between border-b border-slate-200 bg-white/90 px-4 backdrop-blur sm:px-6 lg:px-8">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[.16em] text-blue-600">
+            <p className="text-xs font-semibold uppercase tracking-[.16em] text-violet-600">
               Patterns Driving School
             </p>
-            <h1 className="mt-1 text-xl font-semibold tracking-tight text-[#10243A]">
+            <h1 className="mt-1 text-xl font-semibold tracking-tight text-[#1D1440]">
               {allNav.find(([id]) => id === section)?.[1]}
             </h1>
           </div>
@@ -495,7 +495,7 @@ export function DriveFlowApp({ data }: { data: DriveFlowData }) {
             <label className="relative hidden sm:block">
               <Icon className="absolute left-3 top-2.5 size-5 text-slate-400" name="search" />
               <input
-                className="h-10 w-60 rounded-xl border border-slate-200 bg-slate-50 pl-10 pr-3 text-sm outline-none focus:border-blue-500"
+                className="h-10 w-60 rounded-xl border border-slate-200 bg-slate-50 pl-10 pr-3 text-sm outline-none focus:border-violet-500"
                 onChange={(event) => setQuery(event.target.value)}
                 placeholder="Search records"
                 value={query}
@@ -511,7 +511,7 @@ export function DriveFlowApp({ data }: { data: DriveFlowData }) {
                 <span className="absolute right-2 top-2 size-2 rounded-full bg-red-500 ring-2 ring-white" />
               )}
             </button>
-            <span className="grid size-10 place-items-center rounded-xl bg-[#10243A] text-sm font-bold text-white">
+            <span className="grid size-10 place-items-center rounded-xl bg-[#1D1440] text-sm font-bold text-white">
               {data.user.name
                 .split(' ')
                 .map((part) => part[0])
@@ -523,7 +523,7 @@ export function DriveFlowApp({ data }: { data: DriveFlowData }) {
         <nav className="flex gap-2 overflow-x-auto border-b border-slate-200 bg-white px-4 py-3 lg:hidden">
           {nav.map(([id, label]) => (
             <button
-              className={`shrink-0 rounded-lg px-3 py-2 text-sm font-semibold ${section === id ? 'bg-blue-600 text-white' : 'bg-slate-100 text-slate-600'}`}
+              className={`shrink-0 rounded-lg px-3 py-2 text-sm font-semibold ${section === id ? 'bg-violet-600 text-white' : 'bg-slate-100 text-slate-600'}`}
               key={id}
               onClick={() => setSection(id)}
               type="button"
@@ -536,10 +536,18 @@ export function DriveFlowApp({ data }: { data: DriveFlowData }) {
         <main className="mx-auto max-w-[1600px] p-4 sm:p-6 lg:p-8">
           {section === 'dashboard' && (
             <div className="space-y-6">
+              {data.notifications.length > 0 && (
+                <details className="rounded-xl border border-slate-200 bg-white p-4">
+                  <summary className="font-semibold">Notifications ({data.notifications.length})</summary>
+                  {data.notifications.slice(0, 10).map((n, i) => (
+                    <p key={i} className="mt-2 break-words text-sm"><b>{n.title}</b>: {n.message}</p>
+                  ))}
+                </details>
+              )}
               <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
                 <div>
-                  <p className="text-sm font-medium text-blue-600">{new Date().toLocaleDateString('en-KE', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'Africa/Nairobi' })}</p>
-                  <h2 className="mt-1 text-3xl font-semibold tracking-tight text-[#10243A]">
+                  <p className="text-sm font-medium text-violet-600">{new Date().toLocaleDateString('en-KE', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'Africa/Nairobi' })}</p>
+                  <h2 className="mt-1 text-3xl font-semibold tracking-tight text-[#1D1440]">
                     Welcome, {data.user.name.split(' ')[0]}
                   </h2>
                   <p className="mt-2 text-slate-500">
@@ -609,13 +617,13 @@ export function DriveFlowApp({ data }: { data: DriveFlowData }) {
                 <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
                   <div className="flex items-center justify-between">
                     <div>
-                      <h3 className="font-semibold text-[#10243A]">Upcoming schedule</h3>
+                      <h3 className="font-semibold text-[#1D1440]">Upcoming schedule</h3>
                       <p className="mt-1 text-sm text-slate-500">
                         Consolidated lessons and allocation state
                       </p>
                     </div>
                     <button
-                      className="text-sm font-semibold text-blue-600"
+                      className="text-sm font-semibold text-violet-600"
                       onClick={() => setSection('schedule')}
                       type="button"
                     >
@@ -629,7 +637,7 @@ export function DriveFlowApp({ data }: { data: DriveFlowData }) {
                         key={booking.id}
                       >
                         <div>
-                          <p className="font-semibold text-[#10243A]">
+                          <p className="font-semibold text-[#1D1440]">
                             {new Intl.DateTimeFormat('en-KE', {
                               hour: 'numeric',
                               minute: '2-digit',
@@ -652,13 +660,13 @@ export function DriveFlowApp({ data }: { data: DriveFlowData }) {
                     ))}
                   </div>
                 </section>
-                <section className="rounded-2xl bg-[#10243A] p-6 text-white shadow-xl shadow-slate-300">
+                <section className="rounded-2xl bg-[#1D1440] p-6 text-white shadow-xl shadow-slate-300">
                   <div className="flex items-center justify-between">
                     <div>
-                      <p className="text-sm font-medium text-blue-300">Passport progress</p>
+                      <p className="text-sm font-medium text-violet-300">Passport progress</p>
                       <p className="mt-2 text-4xl font-semibold">{progress}%</p>
                     </div>
-                    <div className="grid size-20 place-items-center rounded-full border-[7px] border-blue-500 border-r-white/15 text-sm font-bold">
+                    <div className="grid size-20 place-items-center rounded-full border-[7px] border-violet-500 border-r-white/15 text-sm font-bold">
                       {completed}/20
                     </div>
                   </div>
@@ -667,7 +675,7 @@ export function DriveFlowApp({ data }: { data: DriveFlowData }) {
                     not complete a passport stage.
                   </p>
                   <button
-                    className="mt-6 rounded-xl bg-white px-4 py-2.5 text-sm font-semibold text-[#10243A]"
+                    className="mt-6 rounded-xl bg-white px-4 py-2.5 text-sm font-semibold text-[#1D1440]"
                     onClick={() => setSection('passport')}
                     type="button"
                   >
@@ -682,10 +690,10 @@ export function DriveFlowApp({ data }: { data: DriveFlowData }) {
             <div className="space-y-6">
               <div className="grid gap-6 xl:grid-cols-[1fr_360px]">
                 <div>
-                  <span className="text-sm font-semibold text-blue-600">
+                  <span className="text-sm font-semibold text-violet-600">
                     Digital Student Passport
                   </span>
-                  <h2 className="mt-2 text-3xl font-semibold tracking-tight text-[#10243A]">
+                  <h2 className="mt-2 text-3xl font-semibold tracking-tight text-[#1D1440]">
                     20-stage driving journey
                   </h2>
                   <p className="mt-2 max-w-2xl text-slate-500">
@@ -698,11 +706,11 @@ export function DriveFlowApp({ data }: { data: DriveFlowData }) {
                     <span className="font-semibold text-slate-700">
                       {completed} stages completed
                     </span>
-                    <span className="font-bold text-blue-600">{progress}%</span>
+                    <span className="font-bold text-violet-600">{progress}%</span>
                   </div>
                   <div className="mt-3 h-2.5 overflow-hidden rounded-full bg-slate-100">
                     <div
-                      className="h-full rounded-full bg-blue-600 transition-all"
+                      className="h-full rounded-full bg-violet-600 transition-all"
                       style={{ width: `${progress}%` }}
                     />
                   </div>
@@ -726,7 +734,7 @@ export function DriveFlowApp({ data }: { data: DriveFlowData }) {
                           </span>
                           <div className="min-w-0 flex-1">
                             <div className="flex flex-wrap items-start justify-between gap-2">
-                              <p className="font-semibold text-[#10243A]">{stage.description}</p>
+                              <p className="font-semibold text-[#1D1440]">{stage.description}</p>
                               {assessment ? (
                                 <Badge value={assessment.result} />
                               ) : (
@@ -765,15 +773,15 @@ export function DriveFlowApp({ data }: { data: DriveFlowData }) {
                       />
                     </div>
                     <div className="p-4">
-                      <p className="font-semibold text-[#10243A]">Original paper passport</p>
+                      <p className="font-semibold text-[#1D1440]">Original paper passport</p>
                       <p className="mt-1 text-sm leading-6 text-slate-500">
                         Used as the source reference for all 20 stage descriptions.
                       </p>
                     </div>
                   </div>
-                  <div className="rounded-2xl border border-blue-100 bg-blue-50 p-5">
-                    <p className="font-semibold text-blue-900">Assessment history is permanent</p>
-                    <p className="mt-2 text-sm leading-6 text-blue-800/70">
+                  <div className="rounded-2xl border border-violet-100 bg-violet-50 p-5">
+                    <p className="font-semibold text-violet-900">Assessment history is permanent</p>
+                    <p className="mt-2 text-sm leading-6 text-violet-800/70">
                       Corrections create a new attributed assessment; previous records remain
                       available for audit.
                     </p>
@@ -788,8 +796,8 @@ export function DriveFlowApp({ data }: { data: DriveFlowData }) {
             <div className="space-y-6">
               <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
                 <div>
-                  <span className="text-sm font-semibold text-blue-600">Smart scheduling</span>
-                  <h2 className="mt-2 text-3xl font-semibold tracking-tight text-[#10243A]">
+                  <span className="text-sm font-semibold text-violet-600">Smart scheduling</span>
+                  <h2 className="mt-2 text-3xl font-semibold tracking-tight text-[#1D1440]">
                     Next-day consolidation
                   </h2>
                   <p className="mt-2 text-slate-500">
@@ -798,7 +806,7 @@ export function DriveFlowApp({ data }: { data: DriveFlowData }) {
                   </p>
                 </div>
                 <button
-                  className="rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white"
+                  className="rounded-xl bg-violet-600 px-4 py-2.5 text-sm font-semibold text-white"
                   type="button"
                 >
                   New booking
@@ -832,14 +840,14 @@ export function DriveFlowApp({ data }: { data: DriveFlowData }) {
               </div>
               <section className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
                 <div className="border-b border-slate-200 p-5">
-                  <h3 className="font-semibold text-[#10243A]">Booking register</h3>
+                  <h3 className="font-semibold text-[#1D1440]">Booking register</h3>
                 </div>
                 <div className="divide-y divide-slate-100">
                   {filteredBookings.map((booking) => (
                     <div className="p-5" key={booking.id}>
                       <div className="grid gap-4 lg:grid-cols-[150px_1fr_1fr_auto] lg:items-center">
                         <div>
-                          <p className="font-semibold text-[#10243A]">
+                          <p className="font-semibold text-[#1D1440]">
                             {dateTime(booking.startsAt)}
                           </p>
                           <p className="mt-1 text-xs text-slate-400">
@@ -886,8 +894,8 @@ export function DriveFlowApp({ data }: { data: DriveFlowData }) {
           {section === 'students' && (
             <div className="space-y-6">
               <div>
-                <span className="text-sm font-semibold text-blue-600">Student administration</span>
-                <h2 className="mt-2 text-3xl font-semibold tracking-tight text-[#10243A]">
+                <span className="text-sm font-semibold text-violet-600">Student administration</span>
+                <h2 className="mt-2 text-3xl font-semibold tracking-tight text-[#1D1440]">
                   Registration & onboarding
                 </h2>
                 <p className="mt-2 text-slate-500">
@@ -909,7 +917,7 @@ export function DriveFlowApp({ data }: { data: DriveFlowData }) {
                       key={item.id}
                     >
                       <div>
-                        <p className="font-semibold text-[#10243A]">
+                        <p className="font-semibold text-[#1D1440]">
                           {student?.name ?? relationName(item.user)}
                         </p>
                         <p className="mt-1 text-xs text-slate-400">{item.admissionNumber}</p>
@@ -931,8 +939,8 @@ export function DriveFlowApp({ data }: { data: DriveFlowData }) {
             <div className="space-y-6">
               <div className="flex items-end justify-between">
                 <div>
-                  <span className="text-sm font-semibold text-blue-600">Finance</span>
-                  <h2 className="mt-2 text-3xl font-semibold tracking-tight text-[#10243A]">
+                  <span className="text-sm font-semibold text-violet-600">Finance</span>
+                  <h2 className="mt-2 text-3xl font-semibold tracking-tight text-[#1D1440]">
                     Payments & receipts
                   </h2>
                   <p className="mt-2 text-slate-500">
@@ -981,7 +989,7 @@ export function DriveFlowApp({ data }: { data: DriveFlowData }) {
                   <tbody className="divide-y divide-slate-100">
                     {data.payments.map((payment) => (
                       <tr key={payment.id}>
-                        <td className="px-5 py-4 font-semibold text-blue-600">
+                        <td className="px-5 py-4 font-semibold text-violet-600">
                           {payment.receiptNumber}
                         </td>
                         <td className="px-5 py-4">{relationName(payment.student)}</td>
@@ -1004,8 +1012,8 @@ export function DriveFlowApp({ data }: { data: DriveFlowData }) {
           {section === 'fleet' && (
             <div className="space-y-6">
               <div>
-                <span className="text-sm font-semibold text-blue-600">Fleet readiness</span>
-                <h2 className="mt-2 text-3xl font-semibold tracking-tight text-[#10243A]">
+                <span className="text-sm font-semibold text-violet-600">Fleet readiness</span>
+                <h2 className="mt-2 text-3xl font-semibold tracking-tight text-[#1D1440]">
                   Vehicles & compliance
                 </h2>
                 <p className="mt-2 text-slate-500">
@@ -1019,12 +1027,12 @@ export function DriveFlowApp({ data }: { data: DriveFlowData }) {
                     key={vehicle.id}
                   >
                     <div className="flex items-start justify-between">
-                      <span className="grid size-11 place-items-center rounded-xl bg-slate-100 text-[#10243A]">
+                      <span className="grid size-11 place-items-center rounded-xl bg-slate-100 text-[#1D1440]">
                         <Icon name="fleet" />
                       </span>
                       <Badge value={vehicle.status} />
                     </div>
-                    <p className="mt-5 text-xl font-semibold text-[#10243A]">
+                    <p className="mt-5 text-xl font-semibold text-[#1D1440]">
                       {vehicle.registration}
                     </p>
                     <p className="mt-1 text-sm text-slate-500">
@@ -1061,8 +1069,8 @@ export function DriveFlowApp({ data }: { data: DriveFlowData }) {
           {section === 'documents' && (
             <div className="space-y-6">
               <div>
-                <span className="text-sm font-semibold text-blue-600">Protected documents</span>
-                <h2 className="mt-2 text-3xl font-semibold tracking-tight text-[#10243A]">
+                <span className="text-sm font-semibold text-violet-600">Protected documents</span>
+                <h2 className="mt-2 text-3xl font-semibold tracking-tight text-[#1D1440]">
                   Compliance review
                 </h2>
                 <p className="mt-2 text-slate-500">
@@ -1078,7 +1086,7 @@ export function DriveFlowApp({ data }: { data: DriveFlowData }) {
                     >
                       <div className="flex justify-between gap-3">
                         <div>
-                          <p className="font-semibold text-[#10243A]">{document.title}</p>
+                          <p className="font-semibold text-[#1D1440]">{document.title}</p>
                           <p className="mt-1 text-sm capitalize text-slate-500">
                             {document.documentType.replaceAll('-', ' ')}
                           </p>
@@ -1106,8 +1114,8 @@ export function DriveFlowApp({ data }: { data: DriveFlowData }) {
             <div className="space-y-6">
               <div className="flex items-end justify-between">
                 <div>
-                  <span className="text-sm font-semibold text-blue-600">Management reporting</span>
-                  <h2 className="mt-2 text-3xl font-semibold tracking-tight text-[#10243A]">
+                  <span className="text-sm font-semibold text-violet-600">Management reporting</span>
+                  <h2 className="mt-2 text-3xl font-semibold tracking-tight text-[#1D1440]">
                     Branch performance
                   </h2>
                   <p className="mt-2 text-slate-500">
@@ -1115,7 +1123,7 @@ export function DriveFlowApp({ data }: { data: DriveFlowData }) {
                   </p>
                 </div>
                 <button
-                  className="rounded-xl bg-[#10243A] px-4 py-2.5 text-sm font-semibold text-white"
+                  className="rounded-xl bg-[#1D1440] px-4 py-2.5 text-sm font-semibold text-white"
                   onClick={exportCSV}
                   type="button"
                 >
@@ -1144,12 +1152,12 @@ export function DriveFlowApp({ data }: { data: DriveFlowData }) {
               </div>
               <div className="grid gap-6 xl:grid-cols-[1.2fr_.8fr]">
                 <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-                  <h3 className="font-semibold text-[#10243A]">Weekly branch activity</h3>
+                  <h3 className="font-semibold text-[#1D1440]">Weekly branch activity</h3>
                   <div className="mt-8 flex h-64 items-end justify-between gap-3">
                     {[42, 66, 58, 84, 72, 48, 35].map((height, index) => (
                       <div className="flex h-full flex-1 flex-col justify-end gap-2" key={index}>
                         <div
-                          className="rounded-t-lg bg-blue-600/90 transition hover:bg-blue-700"
+                          className="rounded-t-lg bg-violet-600/90 transition hover:bg-violet-700"
                           style={{ height: `${height}%` }}
                         />
                         <span className="text-center text-xs font-medium text-slate-400">
@@ -1160,7 +1168,7 @@ export function DriveFlowApp({ data }: { data: DriveFlowData }) {
                   </div>
                 </section>
                 <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-                  <h3 className="font-semibold text-[#10243A]">Expense breakdown</h3>
+                  <h3 className="font-semibold text-[#1D1440]">Expense breakdown</h3>
                   <div className="mt-5 space-y-4">
                     {data.expenses.map((expense) => (
                       <div key={expense.id}>
@@ -1168,7 +1176,7 @@ export function DriveFlowApp({ data }: { data: DriveFlowData }) {
                           <span className="font-medium capitalize text-slate-600">
                             {expense.category}
                           </span>
-                          <span className="font-semibold text-[#10243A]">
+                          <span className="font-semibold text-[#1D1440]">
                             {currency(expense.amount)}
                           </span>
                         </div>

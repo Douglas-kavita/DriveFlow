@@ -54,6 +54,23 @@ export async function registerAction(_: ActionState, formData: FormData): Promis
   return { ok: true, message: 'Account created.' }
 }
 
+export async function contactAction(_: ActionState, formData: FormData): Promise<ActionState> {
+  const name = text(formData, 'name', 120)
+  const email = text(formData, 'email', 160)
+  const message = text(formData, 'message', 1000)
+  if (text(formData, 'website')) return { ok: true, message: 'Enquiry sent.' }
+  if (!name || !/^\S+@\S+\.\S+$/.test(email) || !message) return { ok: false, message: 'Add your name, a valid email and a message.' }
+  const payload = await getPayload({ config })
+  const managers = await payload.find({ collection: 'users', where: { role: { equals: 'management' } }, limit: 10, depth: 0, overrideAccess: true })
+  if (!managers.docs.length) return { ok: false, message: 'Enquiries can’t be received yet. Please contact the school office.' }
+  await Promise.all(managers.docs.map((m) => payload.create({
+    collection: 'notifications',
+    data: { recipient: m.id, type: 'system', title: `${text(formData, 'topic', 40)}: ${text(formData, 'school', 120)}`, message: `${name} (${email}): ${message}` },
+    overrideAccess: true,
+  })))
+  return { ok: true, message: 'Enquiry sent.' }
+}
+
 export async function logoutAction() {
   await driveFlowAuth.logout()
 }

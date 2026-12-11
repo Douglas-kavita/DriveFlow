@@ -5,5 +5,5 @@ import { AuthForm } from '../components/auth-forms'
 
 export default async function LoginPage() {
   if (await driveFlowAuth.currentUser()) redirect('/')
-  return <SiteShell><AuthForm mode="login" /></SiteShell>
+  return <SiteShell cta={false}><AuthForm mode="login" /></SiteShell>
 }
