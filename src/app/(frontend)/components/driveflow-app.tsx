@@ -442,7 +442,7 @@ export function DriveFlowApp({ data }: { data: DriveFlowData }) {
   }
 
   return (
-    <div className="min-h-screen bg-[#F4F2FD] text-slate-800">
+    <div className="min-h-screen bg-[#F7F7FB] text-slate-800">
       <aside className="fixed inset-y-0 left-0 z-30 hidden w-64 flex-col bg-[#1D1440] text-white lg:flex">
         <div className="flex h-20 items-center gap-3 border-b border-white/10 px-6">
           <span className="grid size-10 place-items-center rounded-xl bg-violet-600 font-bold">
@@ -544,7 +544,7 @@ export function DriveFlowApp({ data }: { data: DriveFlowData }) {
                   ))}
                 </details>
               )}
-              <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+              <div className="flex flex-col justify-between gap-5 rounded-3xl border border-violet-100 bg-white p-5 shadow-sm sm:flex-row sm:items-center sm:p-7">
                 <div>
                   <p className="text-sm font-medium text-violet-600">{new Date().toLocaleDateString('en-KE', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'Africa/Nairobi' })}</p>
                   <h2 className="mt-1 text-3xl font-semibold tracking-tight text-[#1D1440]">
@@ -556,7 +556,19 @@ export function DriveFlowApp({ data }: { data: DriveFlowData }) {
                       : 'Here is today’s operational picture for your branch.'}
                   </p>
                 </div>
-                <Badge value={`${role} workspace`} />
+                <div className="flex items-center gap-4">
+                  <Badge value={`${role} workspace`} />
+                  <div className="relative hidden h-24 w-36 overflow-hidden rounded-2xl sm:block">
+                    <Image
+                      alt="A car on the road"
+                      className="object-cover"
+                      fill
+                      sizes="144px"
+                      src="https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?auto=format&fit=crop&w=500&q=80"
+                      unoptimized
+                    />
+                  </div>
+                </div>
               </div>
               <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
                 {role === 'student' ? (
