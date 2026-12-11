@@ -104,7 +104,7 @@ export function Landing() {
             <Link href="/login" className="mt-7 inline-flex rounded-xl bg-[#dcf77a] px-6 py-3.5 text-sm font-extrabold text-[#1d1440] transition hover:-translate-y-0.5">Enter DriveFlow ↗</Link>
           </div>
           <div className="relative h-64 overflow-hidden rounded-2xl border border-white/10">
-            <Image src="https://images.unsplash.com/photo-150373 you" alt="Driving on an open road" fill unoptimized sizes="(max-width: 768px) 100vw, 40vw" className="object-cover" />
+            <Image src="https://images.unsplash.com/photo-1503736334956-4c8f8e92946d?auto=format&fit=crop&w=1000&q=85" alt="Driving on an open road" fill unoptimized sizes="(max-width: 768px) 100vw, 40vw" className="object-cover" />
           </div>
         </div>
       </section>
