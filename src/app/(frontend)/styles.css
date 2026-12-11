@@ -3,17 +3,23 @@
 
 @theme {
   --font-sans: 'DM Sans', ui-sans-serif, system-ui, sans-serif;
-  --color-brand-navy: #10243a;
-  --color-brand-blue: #2563eb;
-  --color-brand-surface: #f1f5f9;
+  --color-brand-navy: #1d1440;
+  --color-brand-blue: #5b2fd6;
+  --color-brand-surface: #f7f7fb;
   --color-brand-success: #16a34a;
   --color-brand-warning: #d97706;
   --color-brand-error: #dc2626;
 }
 
 @layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+  }
+
   body {
     font-family: var(--font-sans);
+    background: #f7f7fb;
   }
 
   button,
@@ -24,9 +30,19 @@
   button:focus-visible,
   input:focus-visible,
   select:focus-visible,
-  textarea:focus-visible {
-    outline: 3px solid color-mix(in srgb, #2563eb 25%, transparent);
-    outline-offset: 2px;
+  textarea:focus-visible,
+  a:focus-visible {
+    outline: 3px solid color-mix(in srgb, #6544c6 35%, transparent);
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background: #e8e1ff;
+    color: #1d1440;
+  }
+
+  img {
+    max-width: 100%;
   }
 }
 
@@ -52,4 +68,19 @@
 
 .figma-bypass-link:focus {
   transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
 }
