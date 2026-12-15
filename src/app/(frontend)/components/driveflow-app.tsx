@@ -1,6 +1,5 @@
 'use client'
 
-import Image from 'next/image'
 import { useActionState, useEffect, useMemo, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { QuickForm, type QuickData } from './quick-form'
@@ -20,6 +19,8 @@ type UserView = {
   name: string
   email?: string
   role: string
+  phone?: string
+  createdAt?: string
   branch?: Relation
   school?: Relation
 }
@@ -80,6 +81,10 @@ type Profile = {
   id: ID
   user: Relation
   admissionNumber: string
+  idNumber?: string
+  pdlNumber?: string
+  classLabel?: string
+  createdAt?: string
   programme: string
   transmission?: string
   pdlStatus: string
@@ -246,7 +251,7 @@ function AssessmentForm({ data }: { data: DriveFlowData }) {
     <form action={action} className="rounded-2xl border border-violet-100 bg-violet-50/60 p-5">
       <div className="flex items-start justify-between gap-4">
         <div>
-          <p className="font-semibold text-[#1D1440]">Record a live assessment</p>
+          <p className="font-semibold text-[#1D1440]">Confirm a completed lesson</p>
           <p className="mt-1 text-sm text-slate-500">
             Saved with your authenticated identity and shown on the passport immediately.
           </p>
@@ -361,8 +366,74 @@ function BookingDecision({ booking }: { booking: Booking }) {
   )
 }
 
+const PAYBILLS = ['748756', '674658']
+
+function StudentPassport({ data, profile, latest }: { data: DriveFlowData; profile?: Profile; latest: Map<ID, Assessment> }) {
+  const u = data.user
+  const balance = profile?.feeBalance ?? 0
+  const balanceAt = (iso: string) =>
+    data.payments.filter((p) => p.status === 'completed' && new Date(p.paidAt) > new Date(iso)).reduce((n, p) => n + p.amount, balance)
+  const done = data.stages.filter((s) => latest.get(s.id)?.completionStatus === 'completed').length
+  const facts: [string, string][] = [
+    ['Student ID', profile?.admissionNumber ?? '—'],
+    ['ID No', profile?.idNumber || '—'],
+    ['PDL No', profile?.pdlNumber || 'Not yet issued'],
+    ['Tel No', u.phone || '—'],
+    ['Branch', relationName(u.branch, '—')],
+    ['Registered', profile?.createdAt ? shortDate(profile.createdAt) : '—'],
+  ]
+  return (
+    <div className="space-y-6">
+      <section className="rounded-2xl bg-gradient-to-br from-[#1D1440] to-violet-700 p-5 text-white sm:p-6">
+        <div className="flex items-center gap-4">
+          <span className="grid size-16 shrink-0 place-items-center rounded-2xl bg-white/15 text-2xl font-bold">{u.name.split(' ').map((w) => w[0]).slice(0, 2).join('')}</span>
+          <div className="min-w-0">
+            <p className="text-xs font-semibold uppercase tracking-wider text-violet-200">Student passport · {profile?.classLabel ?? 'Class BC Combined'}</p>
+            <h2 className="truncate text-2xl font-bold sm:text-3xl">{u.name}</h2>
+          </div>
+        </div>
+        <dl className="mt-5 grid grid-cols-2 gap-3 text-sm sm:grid-cols-3">
+          {facts.map(([k, v]) => <div key={k} className="rounded-xl bg-white/10 p-3"><dt className="text-xs text-violet-200">{k}</dt><dd className="mt-0.5 break-words font-semibold">{v}</dd></div>)}
+        </dl>
+      </section>
+      <section className="rounded-2xl border border-slate-200 bg-white">
+        <div className="flex flex-wrap items-end justify-between gap-3 p-5">
+          <div><h3 className="text-xl font-bold text-[#1D1440]">My lessons</h3><p className="text-sm text-slate-500">{done} of {data.stages.length} completed</p></div>
+          <p className="text-sm">Fee balance <b className="ml-1 text-lg text-[#1D1440]">{currency(balance)}</b></p>
+        </div>
+        <div className="mx-5 mb-4 h-2 overflow-hidden rounded-full bg-slate-100"><div className="h-full bg-violet-600" style={{ width: `${data.stages.length ? (done / data.stages.length) * 100 : 0}%` }} /></div>
+        <div className="hidden grid-cols-[2.5rem_1fr_7rem_8rem_10rem] gap-3 border-y bg-slate-50 px-5 py-2 text-xs font-bold uppercase text-slate-500 sm:grid"><span>No</span><span>Lesson</span><span>Date</span><span>Fee balance</span><span>Signed by</span></div>
+        <ol>
+          {data.stages.map((stage) => {
+            const a = latest.get(stage.id)
+            return (
+              <li key={stage.id} className="grid grid-cols-[2.5rem_1fr] gap-x-3 gap-y-1 border-b px-5 py-3 text-sm last:border-0 sm:grid-cols-[2.5rem_1fr_7rem_8rem_10rem]">
+                <span className={`grid size-8 place-items-center rounded-lg text-xs font-bold ${a?.completionStatus === 'completed' ? 'bg-green-600 text-white' : 'bg-slate-100 text-slate-500'}`}>{stage.order}</span>
+                <span className="self-center font-semibold text-[#1D1440]">{stage.description}</span>
+                <span className="col-start-2 text-slate-500 sm:col-start-auto sm:self-center">{a ? shortDate(a.assessedAt) : <span className="text-slate-400">Not yet</span>}</span>
+                <span className="col-start-2 text-slate-500 sm:col-start-auto sm:self-center">{a ? currency(balanceAt(a.assessedAt)) : '—'}</span>
+                <span className="col-start-2 text-slate-500 sm:col-start-auto sm:self-center">{a?.completionStatus === 'completed' ? <b className="font-semibold text-green-700">✓ {relationName(a.assessor)}{a.assessorRole === 'receptionist' ? ' (Office)' : ''}</b> : a ? 'In progress' : '—'}</span>
+              </li>
+            )
+          })}
+        </ol>
+      </section>
+      <section className="rounded-2xl border border-violet-100 bg-violet-50 p-5 text-sm leading-6 text-violet-900">
+        <p className="font-bold">Fees and PDL</p>
+        <ul className="mt-2 list-disc space-y-1 pl-5">
+          <li>Fees must be cleared within 7 days of enrolment.</li>
+          <li>A penalty of KSh 3,000 applies if training goes beyond 3 months.</li>
+          <li>Every student must take the theory assessment test, which is submitted to the government testing unit.</li>
+          <li>Your PDL is approved once the entire fee is cleared.</li>
+          <li>Pay by M-Pesa only (no cash): Paybill {PAYBILLS.join(' or ')}.</li>
+        </ul>
+      </section>
+    </div>
+  )
+}
+
 export function DriveFlowApp({ data }: { data: DriveFlowData }) {
-  const [section, setSection] = useState('dashboard')
+  const [section, setSection] = useState(data.user.role === 'student' ? 'passport' : 'dashboard')
   const [query, setQuery] = useState('')
   const role = data.user.role
   const profile =
@@ -402,7 +473,7 @@ export function DriveFlowApp({ data }: { data: DriveFlowData }) {
       : role === 'instructor' || role === 'teacher'
         ? ['dashboard', 'passport', 'schedule', 'students', 'documents']
         : role === 'receptionist'
-          ? ['dashboard', 'schedule', 'students', 'payments', 'documents']
+          ? ['dashboard', 'passport', 'schedule', 'students', 'payments', 'documents']
           : allNav.map(([id]) => id)
   const nav = allNav.filter(([id]) => allowed.includes(id))
 
@@ -450,7 +521,7 @@ export function DriveFlowApp({ data }: { data: DriveFlowData }) {
           </span>
           <div>
             <strong className="block text-lg">DriveFlow</strong>
-            <span className="text-xs text-slate-400">Patterns Driving School</span>
+            <span className="text-xs text-slate-400">Sample Driving School</span>
           </div>
         </div>
         <nav className="flex-1 space-y-1 p-4">
@@ -485,7 +556,7 @@ export function DriveFlowApp({ data }: { data: DriveFlowData }) {
         <header className="sticky top-0 z-20 flex h-20 items-center justify-between border-b border-slate-200 bg-white/90 px-4 backdrop-blur sm:px-6 lg:px-8">
           <div>
             <p className="text-xs font-semibold uppercase tracking-[.16em] text-violet-600">
-              Patterns Driving School
+              Sample Driving School
             </p>
             <h1 className="mt-1 text-xl font-semibold tracking-tight text-[#1D1440]">
               {allNav.find(([id]) => id === section)?.[1]}
@@ -564,7 +635,7 @@ export function DriveFlowApp({ data }: { data: DriveFlowData }) {
                     <Metric
                       label="Passport progress"
                       value={`${progress}%`}
-                      note={`${completed} of 20 stages completed`}
+                      note={`${completed} of ${data.stages.length} lessons completed`}
                       tone="green"
                     />
                     <Metric
@@ -686,7 +757,8 @@ export function DriveFlowApp({ data }: { data: DriveFlowData }) {
             </div>
           )}
 
-          {section === 'passport' && (
+          {section === 'passport' && role === 'student' && <StudentPassport data={data} profile={profile} latest={latestByStage} />}
+          {section === 'passport' && role !== 'student' && (
             <div className="space-y-6">
               <div className="grid gap-6 xl:grid-cols-[1fr_360px]">
                 <div>
@@ -694,10 +766,10 @@ export function DriveFlowApp({ data }: { data: DriveFlowData }) {
                     Digital Student Passport
                   </span>
                   <h2 className="mt-2 text-3xl font-semibold tracking-tight text-[#1D1440]">
-                    20-stage driving journey
+                    {data.stages.length}-lesson driving journey
                   </h2>
                   <p className="mt-2 max-w-2xl text-slate-500">
-                    Original Patterns descriptions are preserved exactly. Results show assessed
+                    Lesson names follow the school’s paper card. Results show assessed
                     competence, not attendance.
                   </p>
                 </div>
@@ -716,7 +788,7 @@ export function DriveFlowApp({ data }: { data: DriveFlowData }) {
                   </div>
                 </div>
               </div>
-              {(role === 'instructor' || role === 'teacher') && <AssessmentForm data={data} />}
+              {(role === 'instructor' || role === 'receptionist') && <AssessmentForm data={data} />}
               <div className="grid gap-6 xl:grid-cols-[1fr_320px]">
                 <div className="grid gap-3 md:grid-cols-2">
                   {data.stages.map((stage) => {
@@ -762,24 +834,7 @@ export function DriveFlowApp({ data }: { data: DriveFlowData }) {
                   })}
                 </div>
                 <aside className="space-y-4">
-                  <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white">
-                    <div className="relative aspect-[4/3] bg-slate-100">
-                      <Image
-                        alt="Original Patterns Driving School 20-stage student passport"
-                        className="object-cover"
-                        fill
-                        sizes="320px"
-                        src="/patterns-student-passport.png"
-                      />
-                    </div>
-                    <div className="p-4">
-                      <p className="font-semibold text-[#1D1440]">Original paper passport</p>
-                      <p className="mt-1 text-sm leading-6 text-slate-500">
-                        Used as the source reference for all 20 stage descriptions.
-                      </p>
-                    </div>
-                  </div>
-                  <div className="rounded-2xl border border-violet-100 bg-violet-50 p-5">
+<div className="rounded-2xl border border-violet-100 bg-violet-50 p-5">
                     <p className="font-semibold text-violet-900">Assessment history is permanent</p>
                     <p className="mt-2 text-sm leading-6 text-violet-800/70">
                       Corrections create a new attributed assessment; previous records remain

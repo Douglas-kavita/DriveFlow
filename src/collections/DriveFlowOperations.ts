@@ -19,7 +19,7 @@ export const Assessments: CollectionConfig = {
   access: {
     create: ({ req }) => {
       const user = appUser(req.user)
-      return Boolean(user && ['instructor', 'teacher'].includes(user.role ?? ''))
+      return Boolean(user && ['instructor', 'receptionist'].includes(user.role ?? ''))
     },
     delete: () => false,
     read: assessmentAccess,
@@ -37,7 +37,7 @@ export const Assessments: CollectionConfig = {
     { name: 'school', type: 'relationship', relationTo: 'schools', required: true, index: true },
     { name: 'branch', type: 'relationship', relationTo: 'branches', required: true, index: true },
     { name: 'assessor', type: 'relationship', relationTo: 'users', required: true, index: true },
-    { name: 'assessorRole', type: 'select', required: true, options: ['instructor', 'teacher'] },
+    { name: 'assessorRole', type: 'select', required: true, options: ['instructor', 'teacher', 'receptionist'] },
     { name: 'assessedAt', type: 'date', required: true },
     {
       name: 'result',

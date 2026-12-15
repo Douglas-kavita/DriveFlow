@@ -162,6 +162,9 @@ export const StudentProfiles: CollectionConfig = {
     { name: 'school', type: 'relationship', relationTo: 'schools', required: true, index: true },
     { name: 'branch', type: 'relationship', relationTo: 'branches', required: true, index: true },
     { name: 'admissionNumber', type: 'text', required: true, unique: true, index: true },
+    { name: 'idNumber', type: 'text' },
+    { name: 'pdlNumber', type: 'text' },
+    { name: 'classLabel', type: 'text', defaultValue: 'Class BC Combined' },
     {
       name: 'programme',
       type: 'select',

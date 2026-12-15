@@ -13,30 +13,51 @@ const day = (offset: number, hour: number, minutes = 0) => {
 }
 
 const STAGES: [string, 'theory' | 'vehicle-controls' | 'road-skills' | 'manoeuvres' | 'assessment', 'instructor' | 'teacher' | 'both'][] = [
-  ['Road signs and markings', 'theory', 'teacher'],
-  ['Traffic rules and right of way', 'theory', 'teacher'],
-  ['Defensive driving principles', 'theory', 'teacher'],
-  ['Cockpit drill and seating', 'vehicle-controls', 'instructor'],
-  ['Clutch and gear control', 'vehicle-controls', 'instructor'],
-  ['Steering control', 'vehicle-controls', 'instructor'],
-  ['Moving off and stopping', 'road-skills', 'instructor'],
-  ['Changing gears on the move', 'road-skills', 'instructor'],
-  ['Junctions and roundabouts', 'road-skills', 'instructor'],
-  ['Overtaking and lane discipline', 'road-skills', 'instructor'],
-  ['Night and low-visibility driving', 'road-skills', 'instructor'],
-  ['Hill starts', 'manoeuvres', 'instructor'],
-  ['Reverse parking', 'manoeuvres', 'instructor'],
-  ['Parallel parking', 'manoeuvres', 'instructor'],
-  ['Three-point turn', 'manoeuvres', 'instructor'],
-  ['Emergency stop', 'manoeuvres', 'instructor'],
-  ['Highway driving', 'road-skills', 'instructor'],
-  ['Mock theory test', 'assessment', 'teacher'],
-  ['Mock road test', 'assessment', 'instructor'],
-  ['Final competency sign-off', 'assessment', 'both'],
+  ['Introduction to theory Board Lane', 'theory', 'teacher'],
+  ['Starting the Car Drill', 'vehicle-controls', 'instructor'],
+  ['Gear changing up & down', 'vehicle-controls', 'instructor'],
+  ['Road Positioning', 'road-skills', 'instructor'],
+  ['Turning Right Procedure', 'road-skills', 'instructor'],
+  ['Basic Mechanical', 'vehicle-controls', 'instructor'],
+  ['Road Positioning', 'road-skills', 'instructor'],
+  ['Reversing', 'manoeuvres', 'instructor'],
+  ['Use of Hand Brake', 'vehicle-controls', 'instructor'],
+  ['Steering Wheel Control', 'vehicle-controls', 'instructor'],
+  ['Three Point Turn', 'manoeuvres', 'instructor'],
+  ['Basic Mechanical', 'vehicle-controls', 'instructor'],
+  ['Theory Board Assessment', 'assessment', 'teacher'],
+  ['Clutch Control', 'vehicle-controls', 'instructor'],
+  ['Turning Left Procedures', 'road-skills', 'instructor'],
+  ['Road Positioning', 'road-skills', 'instructor'],
+  ['Assessment', 'assessment', 'instructor'],
+  ['Basic Mechanical', 'vehicle-controls', 'instructor'],
+  ['Gear Changing Up And Down', 'vehicle-controls', 'instructor'],
+  ['Hill Start', 'manoeuvres', 'instructor'],
+  ['Assessment', 'assessment', 'instructor'],
+  ['Customer Care', 'theory', 'teacher'],
+  ['Theory Discussion', 'theory', 'teacher'],
+  ['Basic Mechanical', 'vehicle-controls', 'instructor'],
 ]
 
-export async function GET() {
+async function syncLessons() {
+  const payload = await getPayload({ config })
+  const have = await payload.find({ collection: 'passport-stages', limit: 100, sort: 'order', overrideAccess: true })
+  for (const [i, [description, category, responsibleRole]] of STAGES.entries()) {
+    const data = { order: i + 1, description, category, responsibleRole }
+    const row = have.docs.find((d) => d.order === i + 1)
+    if (row) await payload.update({ collection: 'passport-stages', id: row.id, data, overrideAccess: true })
+    else await payload.create({ collection: 'passport-stages', data, overrideAccess: true })
+  }
+  const sch = await payload.find({ collection: 'schools', limit: 1, overrideAccess: true })
+  if (sch.docs[0]) await payload.update({ collection: 'schools', id: sch.docs[0].id, data: { name: 'Sample Driving School' }, overrideAccess: true })
+  const demo = await payload.find({ collection: 'student-profiles', where: { admissionNumber: { equals: 'PDS-0001' } }, limit: 1, overrideAccess: true })
+  if (demo.docs[0]) await payload.update({ collection: 'student-profiles', id: demo.docs[0].id, data: { idNumber: '12345678', pdlNumber: 'PDL-DEMO-0001', classLabel: 'Class BC Combined' } as never, overrideAccess: true })
+  return NextResponse.json({ ok: true, message: `Lessons updated to ${STAGES.length}.` })
+}
+
+export async function GET(request: Request) {
   if (process.env.ALLOW_SEED !== 'true') return new NextResponse('Not found', { status: 404 })
+  if (new URL(request.url).searchParams.get('sync') === 'lessons') return syncLessons()
   const payload = await getPayload({ config })
   const existing = await payload.count({ collection: 'schools', overrideAccess: true })
   if (existing.totalDocs > 0) {
@@ -45,7 +66,7 @@ export async function GET() {
 
   const school = await payload.create({
     collection: 'schools',
-    data: { name: 'Patterns Driving School', code: 'PATTERNS', status: 'active' },
+    data: { name: 'Sample Driving School', code: 'SAMPLE', status: 'active' },
     overrideAccess: true,
   })
   const branch = await payload.create({

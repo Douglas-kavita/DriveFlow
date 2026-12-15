@@ -80,8 +80,8 @@ export async function createAssessmentAction(
   formData: FormData,
 ): Promise<ActionState> {
   const user = await driveFlowAuth.currentUser()
-  if (!user || !['instructor', 'teacher'].includes(user.role)) {
-    return { ok: false, message: 'Only authenticated instructors and teachers can assess stages.' }
+  if (!user || !['instructor', 'receptionist'].includes(user.role)) {
+    return { ok: false, message: 'Only an instructor or the office manager can confirm a lesson.' }
   }
 
   const studentID = text(formData, 'student')
@@ -104,9 +104,6 @@ export async function createAssessmentAction(
     ])
     if (student.role !== 'student')
       return { ok: false, message: 'The selected account is not a student.' }
-    if (stage.responsibleRole !== 'both' && stage.responsibleRole !== user.role) {
-      return { ok: false, message: `This stage must be assessed by a ${stage.responsibleRole}.` }
-    }
 
     await payload.create({
       collection: 'assessments',
@@ -116,7 +113,7 @@ export async function createAssessmentAction(
         school: typeof user.school === 'object' ? user.school.id : user.school,
         branch: typeof user.branch === 'object' ? user.branch.id : user.branch,
         assessor: user.id,
-        assessorRole: user.role as 'instructor' | 'teacher',
+        assessorRole: user.role as never,
         assessedAt: new Date().toISOString(),
         result: result as 'competent' | 'needs-practice' | 'not-yet-competent',
         completionStatus: result === 'not-yet-competent' ? 'pending' : 'completed',
